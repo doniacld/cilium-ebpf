@@ -1,6 +1,7 @@
 # eBPF
 
 [![PkgGoDev](https://pkg.go.dev/badge/github.com/cilium/ebpf)](https://pkg.go.dev/github.com/cilium/ebpf)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/doniacld/cilium-ebpf?utm_source=badge)
 
 ![HoneyGopher](docs/ebpf/ebpf-go.png)
 
