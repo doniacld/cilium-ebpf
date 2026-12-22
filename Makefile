@@ -82,7 +82,7 @@ HEADERS := $(wildcard testdata/*.h)
 # Freestanding executables used as uprobe targets by tests.
 UPROBE_TARGETS := testdata/uprobe-amd64.elf testdata/uprobe-arm64.elf
 
-.PHONY: all clean godirs container-all container-shell generate format
+.PHONY: all bench clean godirs container-all container-shell generate format
 
 .DEFAULT_GOAL = container-all
 
@@ -114,6 +114,14 @@ all: format testdata update-external-deps
 	ln -srf testdata/loader-$(CLANG)-el.elf testdata/loader-el.elf
 	ln -srf testdata/loader-$(CLANG)-eb.elf testdata/loader-eb.elf
 	$(MAKE) generate
+
+# Run the benchmarks that don't need a BPF-capable kernel. CI runs this target
+# under CodSpeed, see .github/workflows/codspeed.yml. A short -benchtime keeps
+# CodSpeed's per-iteration results of nanosecond-scale benchmarks small.
+BENCHTIME ?= 100ms
+bench:
+	go test -run '^$$' -bench . -benchtime=$(BENCHTIME) ./asm ./btf ./internal/kconfig ./internal/sysenc
+	go test -run '^$$' -bench ELFLoader -benchtime=$(BENCHTIME) .
 
 generate:
 	go generate -run "gentypes" ./...
